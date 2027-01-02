@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Kickbutt: Football Academy, gra wyłącznie na telefon. Pobierz, zbierz drużynę i skop rywalom tyłki.">
+<meta name="theme-color" content="#f6c988">
+<title>Kickbutt: Football Academy, gra na telefon</title>
+<link rel="icon" href="ikona.png">
+<script src="statystyki.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+/* Barwy z gry: szablon Pomarańczowy (Gra.uss). Bez białych teł, tak jak w grze. */
+:root{--tlo:#ffeab5;--kafelek:#f6c988;--brzeg:#b5752a;--pole:#fbdcaa;--ikona:#a8430c;--ink:#22305f;--orange:#f9742b;--trawa:#86b86a;--trawa2:#7fb163;--obrys:0.066em 0.000em 0 var(--ink),0.064em 0.017em 0 var(--ink),0.057em 0.033em 0 var(--ink),0.047em 0.047em 0 var(--ink),0.033em 0.057em 0 var(--ink),0.017em 0.064em 0 var(--ink),0.000em 0.066em 0 var(--ink),-0.017em 0.064em 0 var(--ink),-0.033em 0.057em 0 var(--ink),-0.047em 0.047em 0 var(--ink),-0.057em 0.033em 0 var(--ink),-0.064em 0.017em 0 var(--ink),-0.066em 0.000em 0 var(--ink),-0.064em -0.017em 0 var(--ink),-0.057em -0.033em 0 var(--ink),-0.047em -0.047em 0 var(--ink),-0.033em -0.057em 0 var(--ink),-0.017em -0.064em 0 var(--ink),-0.000em -0.066em 0 var(--ink),0.017em -0.064em 0 var(--ink),0.033em -0.057em 0 var(--ink),0.047em -0.047em 0 var(--ink),0.057em -0.033em 0 var(--ink),0.064em -0.017em 0 var(--ink),0.066em 0.030em 0 var(--ink),0.064em 0.047em 0 var(--ink),0.057em 0.063em 0 var(--ink),0.047em 0.077em 0 var(--ink),0.033em 0.087em 0 var(--ink),0.017em 0.094em 0 var(--ink),0.000em 0.096em 0 var(--ink),-0.017em 0.094em 0 var(--ink),-0.033em 0.087em 0 var(--ink),-0.047em 0.077em 0 var(--ink),-0.057em 0.063em 0 var(--ink),-0.064em 0.047em 0 var(--ink),-0.066em 0.030em 0 var(--ink),-0.064em 0.013em 0 var(--ink),-0.057em -0.003em 0 var(--ink),-0.047em -0.017em 0 var(--ink),-0.033em -0.027em 0 var(--ink),-0.017em -0.034em 0 var(--ink),-0.000em -0.036em 0 var(--ink),0.017em -0.034em 0 var(--ink),0.033em -0.027em 0 var(--ink),0.047em -0.017em 0 var(--ink),0.057em -0.003em 0 var(--ink),0.064em 0.013em 0 var(--ink),0.066em 0.060em 0 var(--ink),0.064em 0.077em 0 var(--ink),0.057em 0.093em 0 var(--ink),0.047em 0.107em 0 var(--ink),0.033em 0.117em 0 var(--ink),0.017em 0.124em 0 var(--ink),0.000em 0.126em 0 var(--ink),-0.017em 0.124em 0 var(--ink),-0.033em 0.117em 0 var(--ink),-0.047em 0.107em 0 var(--ink),-0.057em 0.093em 0 var(--ink),-0.064em 0.077em 0 var(--ink),-0.066em 0.060em 0 var(--ink),-0.064em 0.043em 0 var(--ink),-0.057em 0.027em 0 var(--ink),-0.047em 0.013em 0 var(--ink),-0.033em 0.003em 0 var(--ink),-0.017em -0.004em 0 var(--ink),-0.000em -0.006em 0 var(--ink),0.017em -0.004em 0 var(--ink),0.033em 0.003em 0 var(--ink),0.047em 0.013em 0 var(--ink),0.057em 0.027em 0 var(--ink),0.064em 0.043em 0 var(--ink)}
+*,*::before{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--tlo);color:var(--ink);font:500 20px/1.45 "Baloo 2","Trebuchet MS",system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+h2{font-size:clamp(36px,5vw,56px);line-height:1.02;font-weight:800;text-wrap:balance}
+h3{font-size:clamp(27px,2.8vw,34px);line-height:1.08;font-weight:800;text-wrap:balance}
+.in{width:min(1180px,100% - 40px);margin:auto}
+section{padding:clamp(56px,7vw,96px) 0}
+
+/* pierwszy ekran */
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--tlo),var(--kafelek) 85%)}
+.hero .in{position:relative;z-index:2;min-height:min(740px,92vh);display:flex;align-items:center;padding:36px 0 84px}
+.hero::before{content:"";position:absolute;right:-60px;bottom:-240px;width:860px;height:860px;border-radius:50%;background:var(--pole)}
+.words{width:62%}
+.logo{width:clamp(170px,19vw,230px)}
+.academy{font-weight:800;font-size:22px;line-height:1;margin:4px 0 30px 6px}
+h1{font-weight:800;font-size:clamp(38px,5.2vw,66px);line-height:1;letter-spacing:-.01em}
+h1 span{display:block}
+h1 .bum{font-size:1.36em;line-height:.95;margin-top:.14em;color:#fff;text-shadow:var(--obrys)}
+.wink{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;margin-top:20px}
+.get{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#fff;font-weight:800;font-size:25px;line-height:1;padding:21px 32px;border-radius:22px;text-decoration:none;text-shadow:0 1px 3px #6e2600b3;box-shadow:0 8px 0 #b9480f;transition:transform .1s,box-shadow .1s}
+.get:hover{background:#ff8340}.get:active{transform:translateY(6px);box-shadow:0 2px 0 #b9480f}
+.get:focus-visible,.back:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:22px}
+.get svg{width:26px;height:26px;flex:none}
+.hero .get{margin-top:28px}
+.only{max-width:27em;margin-top:26px;line-height:1.35}.only+.only{margin-top:8px}.only b{font-weight:800}
+.small{font-size:17px;margin-top:8px}
+.boy{position:absolute;z-index:1;right:-10px;bottom:0;height:90%;width:auto;max-width:none}
+
+/* zaczepka: chłopak na murawie */
+.hook{padding:0;background:repeating-linear-gradient(90deg,var(--trawa) 0 130px,var(--trawa2) 130px 260px)}
+.hook .in{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(30px,6vw,84px);align-items:center}
+.kid{width:210px;margin:-34px auto -22px;position:relative;z-index:3}
+.say{position:relative;background:var(--tlo);border-radius:38px;box-shadow:0 10px 0 #5c8a43;padding:clamp(28px,4vw,50px);margin:60px 0}
+.say::before{content:"";position:absolute;left:-34px;top:34%;border:solid transparent;border-width:16px 36px 22px 0;border-right-color:var(--tlo)}
+.say p{font-weight:800;font-size:clamp(36px,5.3vw,66px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.say .ask{font-size:clamp(23px,2.6vw,32px);font-weight:700;letter-spacing:0;margin-top:26px}
+.say .get{margin-top:16px}
+
+/* kafle jak w menu gry */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tile{background:var(--kafelek);border-radius:32px;box-shadow:0 10px 0 var(--brzeg);padding:30px 30px 28px}
+a.tile{color:inherit;text-decoration:none;transition:transform .1s,box-shadow .1s}
+a.tile:hover{background:#f9d29a}a.tile:active{transform:translateY(7px);box-shadow:0 3px 0 var(--brzeg)}
+a.tile:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.tile i,.window i{display:block;width:84px;height:84px;border-radius:26px;background:var(--pole);flex:none}
+.tile i::before,.window i::before{content:"";display:block;height:100%;background:var(--ikona);-webkit-mask:var(--i) center/62% no-repeat;mask:var(--i) center/62% no-repeat}
+.doors{padding:clamp(40px,5vw,64px) 0}
+.door{display:flex;align-items:center;gap:20px;padding:22px 24px}
+.door h2{font-size:clamp(25px,2.5vw,32px)}
+.topics{margin-top:36px}
+.topic{display:flex;flex-direction:column;align-items:flex-start;padding:24px 26px 22px}
+.topic h2{font-size:clamp(25px,2.5vw,31px);line-height:1.1;margin:18px 0 20px}
+.state{font-weight:800;font-size:16px;line-height:1;padding:8px 13px 6px;border-radius:99px;background:var(--pole);color:#8a3509;margin-top:auto}
+.now{background:#127a32;color:#fff}
+
+/* okienko jak w grze */
+.window{width:min(640px,100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:36px;background:var(--tlo);color:var(--ink);padding:clamp(24px,5vw,44px)}
+.window::backdrop{background:#22305fb3}
+.window[open]{animation:wejscie .18s ease-out}
+@keyframes wejscie{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.window h2{font-size:clamp(29px,4.6vw,42px);margin:18px 0 14px}
+.window .state{display:inline-block;margin-top:20px}
+.window>p:not(.state){font-size:21px}
+.keys{display:flex;flex-wrap:wrap;gap:18px 16px;margin:28px 0 8px}
+.keys button{flex:1 1 180px;border:0;cursor:pointer;font:800 23px/1 "Baloo 2","Trebuchet MS",sans-serif;color:var(--ink);background:var(--kafelek);box-shadow:0 7px 0 var(--brzeg);padding:20px 18px 17px;border-radius:22px;white-space:nowrap}
+.keys button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--brzeg)}
+.keys button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.keys .next{color:#fff;background:var(--orange);box-shadow:0 7px 0 #b9480f;text-shadow:0 1px 3px #6e2600b3}.keys .next:active{box-shadow:0 2px 0 #b9480f}
+
+/* instalacja */
+.how .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,4vw,60px);align-items:start}
+.how p{margin-top:18px;font-size:22px}.how .get{margin-top:30px}
+.how ol{list-style:none;padding:0;counter-reset:k;display:grid;gap:22px}
+.how li{counter-increment:k;display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;align-items:center;line-height:1.35}
+.how li::before{content:counter(k);height:58px;display:grid;place-items:center;border-radius:20px;background:var(--kafelek);color:var(--ikona);font-weight:800;font-size:30px;line-height:1;padding-top:5px}
+
+/* filmy */
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:32px;margin-top:36px}
+.films .tile{padding:16px 16px 26px;max-width:860px}
+.films video{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#1b2340;border-radius:20px}
+.films h2{font-size:34px;margin:20px 14px 0}.films p{margin-left:14px;margin-right:14px}
+
+/* nowosci */
+.sub main{min-height:calc(100vh - 112px)}.sub section{padding-top:clamp(26px,4vw,48px)}.sub h1{font-size:clamp(38px,5vw,60px);text-wrap:balance}
+.news details{background:var(--kafelek);border-radius:24px;box-shadow:0 7px 0 var(--brzeg);margin-top:20px;max-width:860px}
+.news h2+details{margin-top:28px}
+.news summary{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:18px 24px 15px;cursor:pointer;list-style:none;border-radius:24px;font-size:18px;line-height:1.2}
+.news summary::-webkit-details-marker{display:none}
+.news summary b{font-weight:800;font-size:24px}
+.news summary::after{content:"";margin-left:auto;width:12px;height:12px;border:solid var(--ikona);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg)}
+.news details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.news summary:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.news ul{list-style:none;padding:2px 24px 22px;display:grid;gap:12px;line-height:1.35}
+.news li{padding-left:30px;position:relative}
+.news li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--ikona)}
+.back{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:13px 22px 11px 16px;border-radius:20px;background:var(--kafelek);box-shadow:0 6px 0 var(--brzeg);color:var(--ink);font-weight:800;font-size:21px;line-height:1;text-decoration:none;transition:transform .1s,box-shadow .1s}
+.back svg{width:26px;height:26px;margin-top:-2px;color:var(--ikona)}
+.back:hover{background:#f9d29a}.back:active{transform:translateY(4px);box-shadow:0 2px 0 var(--brzeg)}
+.big{margin-top:44px}
+footer{background:var(--ink);color:var(--tlo);padding:30px 0}
+footer .in{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+footer img{width:52px;border-radius:13px}
+
+@media(max-width:860px){
+ .hero .in{display:block;min-height:0;padding:26px 0 0;text-align:center}
+ .words{width:100%}.logo{width:150px;margin:auto}.academy{font-size:19px;margin:2px 0 24px}
+ h1{font-size:clamp(31px,9.4vw,58px)}h1 .bum{font-size:1.2em}
+ .wink{margin-top:16px}.hero .get{margin-top:22px}.only{margin:24px auto 0}
+ .get{font-size:22px;padding:19px 24px}
+ .boy{position:relative;right:auto;width:min(330px,82%);height:330px;object-fit:cover;object-position:top;margin:14px auto 0}
+ .hero::before{right:50%;transform:translateX(50%);width:620px;height:620px;bottom:-200px}
+ .hook .in{display:block}
+ .say{margin:0;top:-26px;text-align:left;margin-bottom:10px}.say::before{left:50%;top:-34px;margin-left:-4px;border-width:0 10px 36px 22px;border-color:transparent transparent var(--tlo)}
+ .say .get{font-size:min(19px,4.7vw);padding:18px min(20px,4vw);white-space:nowrap}
+ .kid{display:none}.hook{position:relative;z-index:3}
+ .tiles,.how .in{grid-template-columns:minmax(0,1fr)}.tiles{gap:24px}
+ .tile i{width:66px;height:66px;border-radius:21px}.door{padding:14px 18px}
+ .topic{display:grid;grid-template-columns:66px minmax(0,1fr);gap:0 18px;padding:18px 20px}.topic i{grid-row:1/3}.topic h2{margin:2px 0 12px}.topic .state{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get,a.tile{transition:none}.window[open]{animation:none}}
+</style>
+</head>
+<body class="sub">
+<main>
+<div class="in"><a class="back" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Powrót</a></div>
+<script>
+document.querySelector('.back').onclick = e => {
+  if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+};
+</script>
+<section><div class="in">
+<h1>Zobacz, co gra już potrafi</h1>
+<div class="films">
+<article class="tile"><video src="mecz-0.4.0.mp4" poster="film.jpg" width="1280" height="640" controls playsinline muted preload="none" aria-label="Film: Pierwsza połowa meczu"></video>
+<h2>Pierwsza połowa meczu</h2><p>Dzieciaki same podają, kiwają i strzelają. Czasem faulują, czasem bramkarz wyjmie strzał nie do obrony.</p></article>
+</div>
+</div></section>
+</main>
+<footer><div class="in"><img src="ikona.png" width="512" height="512" alt=""><p>Kickbutt: Football Academy, wersja 0.4.0 z 2 stycznia 2027</p></div></footer>
+</body>
+</html>

@@ -18,6 +18,5 @@
   // Przejście z listy wydań z powrotem na stronę gry nie jest nowym wejściem.
   if (from !== location.hostname) send('wejscie');
   document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', () => send('pobranie', { plik: a.getAttribute('href') })));
-  const video = document.querySelector('video');
-  if (video) video.addEventListener('play', () => send('wideo'), { once: true });
+  document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => send('wideo', { plik: v.getAttribute('src') }), { once: true }));
 })();
